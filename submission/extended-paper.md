@@ -18,15 +18,15 @@ Consider an everyday case. You send a photo from an AI-enabled phone with proven
 
 The Coalition for Content Provenance and Authenticity (C2PA) specifies signed claims about an asset's creation and processing [1]. Depending on implementation choices, a workflow may include or inherit creator, device, time, location, or action information. Personal identifiers and rich EXIF metadata are not universally required by C2PA. The privacy question is therefore which information a workflow records, retains, and reveals, rather than whether the standard inevitably discloses it.
 
-We call the resulting tension the **transparency paradox**: evidence useful for private verification can become harmful or misleading when exposed to another audience. The framework developed here separates three decisions: whether a record validates, whether particular claims may be disclosed, and what information should propagate with the asset. This distinction follows contextual integrity, which evaluates information flows through their actors, attributes, and transmission conditions [2]. We develop an operational policy for four disclosure tiers and apply it to publication and resharing.
+We call the resulting tension the **transparency paradox**: evidence useful for private verification can become harmful or misleading when exposed to another audience. The framework developed here separates three decisions: whether a record validates, whether particular claims may be disclosed, and what information is selected for propagation with the asset. This distinction follows contextual integrity, which evaluates information flows through their actors, attributes, and transmission conditions [2]. We develop an operational policy for four disclosure tiers and apply it to publication and resharing.
 
 ### II Provenance and Empirical Motivation
 
 #### A What validation establishes
 
-A provenance reader should distinguish packet presence, successful parsing, signature validation, asset binding, and signer trust under the applicable policy [1]. These checks support different conclusions. A readable action claim does not establish a trusted signature. A valid signature does not establish that every statement is true, that the history is complete, or that a depicted event occurred. Even a trusted AI-use assertion does not by itself establish fraud or a policy violation.
+The proposed framework distinguishes packet presence, successful parsing, signature validation, asset binding, and signer trust under the applicable policy [1]. These checks support different conclusions. A readable action claim does not establish a trusted signature. A valid signature does not establish that every statement is true, that the history is complete, or that a depicted event occurred. Even a trusted AI-use assertion does not by itself establish fraud or a policy violation.
 
-Absence of provenance is likewise inconclusive. A file may originate outside a participating workflow, lose metadata during processing, or lack a recoverable record. When evidence is absent or inadequate, an AI-involvement interface should display unknown or insufficient evidence. It must not turn a missing or invalid manifest into an assertion that no AI was involved.
+Absence of provenance is likewise inconclusive. A file may originate outside a participating workflow, lose metadata during processing, or lack a recoverable record. When evidence is absent or inadequate, the proposed AI-involvement interface displays unknown or insufficient evidence. A missing or invalid manifest is not interpreted as an assertion that no AI was involved.
 
 #### B The reported June 2026 corpus
 
@@ -51,9 +51,9 @@ The accompanying Python helper applies this inspection to explicit file paths an
 
 ### III Verifiers and Privacy Expectations
 
-#### A Different actors need different claims
+#### A Different actors, different claims
 
-The creator, the person depicted, the original source, and the signer may be different people or organizations. Creators make attribution choices, sources may require confidentiality, and depicted people can face exposure of their identity or location. A creator who chooses to attach attribution cannot necessarily authorize disclosure about another person. The signer warrants a stated claim under its process; the verifier needs scoped authority to receive supporting information. A receiving system must identify whose information each field describes as well as what the field contributes to its task.
+The creator, the person depicted, the original source, and the signer may be different people or organizations. Creators make attribution choices, sources may require confidentiality, and depicted people can face exposure of their identity or location. A creator who chooses to attach attribution cannot necessarily authorize disclosure about another person. The signer signs a stated claim under its process; receiving supporting information depends on the verifier's scoped authority. The receiving system in the proposed framework identifies whose information each field describes as well as what the field contributes to its task.
 
 The verifier's question determines the relevant claim. Personal scam defense may use an AI-use signal as one input to further assessment, but that signal cannot establish whether a message is deceptive. A platform's labeling task may require a content category. Newsroom interpretation may require the type of edit; source authentication may require restricted access to richer evidence. An internal audit can justify additional access only under its applicable authority and purpose. These are contextual starting points for policy, not universal sufficiency guarantees.
 
@@ -61,44 +61,44 @@ The verifier's question determines the relevant claim. Personal scam defense may
 
 Consider an illustrative whistleblower photograph. Its provenance may describe digital capture and routine color adjustment while also carrying optional creator, location, capture-time, or device metadata. These fields can help correlate a confidential source. The scenario is a design example, not an observed disclosure incident or evidence that C2PA mandates those fields.
 
-Publishing the rich record can endanger the source. Removing the record can lead an audience to mistake missing credentials for evidence of fabrication. Routine editorial processing can also be misread as material manipulation when an interface displays an edit without context. The newsroom needs a way to preserve its verification conclusion while limiting public disclosure of the evidence behind that conclusion. Verification and publication therefore require separate decisions even when both concern the same asset.
+Publishing the rich record can endanger the source. Removing the record can lead an audience to mistake missing credentials for evidence of fabrication. Routine editorial processing can also be misread as material manipulation when an interface displays an edit without context. The newsroom's task is to preserve its verification conclusion while limiting public disclosure of the evidence behind that conclusion. Verification and publication therefore require separate decisions even when both concern the same asset.
 
 ### IV Purpose Bound Disclosure Tiers
 
-Table I defines Tier 0 through Tier 3. A tier specifies an authorized view of available provenance, rather than a demand to collect every listed field. Broader disclosure requires a task-specific justification; a verifier should omit even a tier's example fields when they do not contribute to that task.
+Table I defines Tier 0 through Tier 3. A tier specifies an authorized view of available provenance, rather than a demand to collect every listed field. Within the proposed framework, broader disclosure depends on a task-specific justification; the selected view omits even a tier's example fields when they do not contribute to that task.
 
 **Table I. Disclosure tiers and contextual uses**
 
 | Tier | Authorized view | Example task and boundary |
 | --- | --- | --- |
-| 0 | Binary AI-involvement claim | Personal scam assessment. Preserve unknown when evidence is absent or inadequate. |
-| 1 | Category and coarse time window | General platform labeling, such as AI-generated image, Q2 2026. Omit time if category alone suffices. |
+| 0 | Binary AI-involvement claim | Personal scam assessment. Unknown is retained when evidence is absent or inadequate. |
+| 1 | Category and coarse time window | General platform labeling, such as AI-generated image, Q2 2026. Time is omitted if category alone suffices. |
 | 2 | Tool class and action type | Newsroom interpretation or contextual labeling, such as generative fill. An action label does not establish scene truth. |
 | 3 | Available recorded provenance chain, potentially including tool identifiers and inherited metadata | Restricted source authentication or internal audit. Access remains bounded by authority, relevance, and retention. |
 
-#### A Define the question and select the view
+#### A Question definition and view selection
 
-First specify the integrity decision, its recipient, and the evidence needed to make it. A generic request for transparency is too broad to authorize a release. Then choose the least revealing view that can support the decision. The four tiers summarize common views; they are not a total ordering of privacy risk. A coarse timestamp can still identify a source in a small event, and a distinctive tool class can reveal a workflow. Sensitivity must be assessed in context.
+The proposed workflow first specifies the integrity decision, its recipient, and the evidence needed to make it. A generic request for transparency is too broad to authorize a release. It then selects the least revealing view that can support the decision. The four tiers summarize common views; they are not a total ordering of privacy risk. A coarse timestamp can still identify a source in a small event, and a distinctive tool class can reveal a workflow. Sensitivity is assessed in context within the proposed framework.
 
-Selection should also separate the claim from its validation status. A platform can expose a narrow AI-use claim and indicate whether it has verified the relevant signature and binding without displaying the source's identity. If evidence is inadequate, the system should represent uncertainty or request authorized additional evidence instead of silently escalating disclosure or issuing a stronger conclusion.
+The proposed framework also separates the claim from its validation status. A platform can expose a narrow AI-use claim and indicate whether it has verified the relevant signature and binding without displaying the source's identity. If evidence is inadequate, the proposed workflow represents uncertainty or requests authorized additional evidence instead of silently escalating disclosure or issuing a stronger conclusion.
 
-#### B Enforce access and govern escalation
+#### B Access controls and governed escalation
 
-Implement the selected view at a system boundary, not only in its interface. Parse incoming manifests defensively, apply relevant validation and trust policies, and avoid copying unnecessary metadata into downstream services or logs. Authenticate recipients of restricted evidence, enforce the purpose and retention period, and record the reason for any richer access. A technically valid record does not grant permission to expose it.
+The proposed workflow specifies enforcement of the selected view at a system boundary as well as in its interface. Its processing rules specify defensive parsing, application of relevant validation and trust policies, and exclusion of unnecessary metadata from downstream services or logs. Its access rules specify recipient authentication, enforcement of purpose and retention limits, and a recorded reason for any richer access. A technically valid record does not grant permission to expose it.
 
-Escalation should identify the requester, the required additional claims, the applicable authority, and the access duration. It need not release an entire chain when only one part is relevant. Audit records themselves should be minimized: logging a full confidential manifest to demonstrate authorized access recreates the exposure that the policy was intended to prevent.
+In the proposed framework, escalation identifies the requester, the required additional claims, the applicable authority, and the access duration. An entire chain is not required when only one part is relevant. The design also minimizes audit records: logging a full confidential manifest to demonstrate authorized access recreates the exposure that the policy was intended to prevent.
 
 ### V Realizing the Policy with C2PA
 
-C2PA provides privacy building blocks, while the purpose and audience policy remains a workflow responsibility [1], [5]. The tiers do not claim a new cryptographic protocol or an evaluated implementation. They specify which authorized view a deployment should create using suitable mechanisms.
+C2PA provides privacy building blocks, while the purpose and audience policy remains a workflow responsibility [1], [5]. The tiers do not claim a new cryptographic protocol or an evaluated implementation. They specify the authorized view for a deployment using suitable mechanisms within the proposed framework.
 
-At creation, omit optional assertions that no intended verifier needs. Richer optional assertions can be stored remotely with repository access governed separately; the specification and SDK support remote assertion structures [1], [6]. Required validation information must remain available as specified. A public reference is not an access-control mechanism. Repository identifiers, retrieval requests, and response behavior also require review for disclosure or correlation risks.
+At creation, the proposed workflow omits optional assertions that are irrelevant to the intended verification tasks. Richer optional assertions can be stored remotely with repository access governed separately; the specification and SDK support remote assertion structures [1], [6]. The relevant verification operation depends on preserving the required validation information as specified. A public reference is not an access-control mechanism. The framework's disclosure assessment also covers repository identifiers, retrieval requests, and response behavior for disclosure or correlation risks.
 
-For known recipients, C2PA guidance describes custom encrypted assertions [5]. Encryption can restrict access to assertion contents but still requires key distribution, recipient authorization, and a policy for onward disclosure. It is not a complete solution for an open-ended audience. Implementers must also preserve whichever information is necessary for the relevant verification operation.
+For known recipients, C2PA guidance describes custom encrypted assertions [5]. Encryption can restrict access to assertion contents but still requires key distribution, recipient authorization, and a policy for onward disclosure. It is not a complete solution for an open-ended audience. The relevant verification operation also depends on preserving the necessary information.
 
-An update manifest can redact or replace assertions through supported mechanisms, as illustrated in the open-source SDK [7]. Its documented redaction path excludes action and hard-binding assertions. Changes must follow the standard's signing and update rules; deleting bytes from a signed assertion and treating the original claim as unchanged is not equivalent. Redaction in a new view does not remove prior copies. Access controls must cover retained originals and any recovery service as well as the newly published view.
+An update manifest can redact or replace assertions through supported mechanisms, as illustrated in the open-source SDK [7]. Its documented redaction path excludes action and hard-binding assertions. Conformance depends on following the standard's signing and update rules; deleting bytes from a signed assertion and treating the original claim as unchanged is not equivalent. Redaction in a new view does not remove prior copies. The proposed access rules cover retained originals and any recovery service as well as the newly published view.
 
-After private verification, a newsroom or other verifier can sign a new minimal attestation expressing its own bounded conclusion. That attestation must be bound to the published asset and avoid indirectly restoring the source's identity through ingredient manifests, public repository links, or persistent identifiers. A recipient then trusts the new attester for that stated conclusion. The minimal public attestation does not confer independent access to the underlying evidence or prove that the original record was complete.
+After private verification, a newsroom or other verifier can sign a new minimal attestation expressing its own bounded conclusion. In the proposed framework, that attestation is bound to the published asset and avoids indirectly restoring the source's identity through ingredient manifests, public repository links, or persistent identifiers. A recipient then trusts the new attester for that stated conclusion. The minimal public attestation does not confer independent access to the underlying evidence or prove that the original record was complete.
 
 ### VI Workflows for Publication and Resharing
 
@@ -106,23 +106,23 @@ After private verification, a newsroom or other verifier can sign a new minimal 
 
 A newsroom begins with a restricted intake boundary. When source authentication requires Tier 3 evidence, authorized staff inspect the available chain and record the relevant validation outcomes. They evaluate source claims using editorial judgment and other available evidence. An action history alone cannot determine whether a scene is accurate or an edit is materially misleading.
 
-The editorial decision produces a narrower statement: for example, that the newsroom verified the source through its process and found only specified routine processing in the reviewed record. The wording should identify the scope of the review rather than promise more than its evidence establishes. A signed public view can carry Tier 1 context with an explanatory action statement when necessary, while omitting source identifiers. The original record remains restricted for an authorized accountability process with a defined retention policy.
+The editorial decision produces a narrower statement: for example, that the newsroom verified the source through its process and found only specified routine processing in the reviewed record. In the proposed workflow, the wording identifies the scope of the review rather than promising more than its evidence establishes. A signed public view can carry Tier 1 context with an explanatory action statement when necessary, while omitting source identifiers. The original record remains restricted for an authorized accountability process with a defined retention policy.
 
-This design relocates trust to an accountable publisher. Its benefit depends on the publisher's process and on readers understanding the attestation's limits. Interfaces should distinguish an attested editorial conclusion, unavailable evidence, and failed validation. Treating these states as interchangeable would reproduce the trust problem that selective disclosure seeks to address.
+This design relocates trust to an accountable publisher. Its benefit depends on the publisher's process and on readers understanding the attestation's limits. Interfaces in the proposed workflow distinguish an attested editorial conclusion, unavailable evidence, and failed validation. Treating these states as interchangeable would reproduce the trust problem that selective disclosure seeks to address.
 
 #### B Platforms and unknown downstream viewers
 
-Open-internet distribution usually reaches recipients unknown at creation. A narrow claim can travel with, or be recovered for, the asset while richer evidence remains with its creator or a governed repository. Platforms should evaluate embedded and referenced information together so that a safe-looking label does not accompany an openly accessible rich chain.
+Open-internet distribution usually reaches recipients unknown at creation. A narrow claim can travel with, or be recovered for, the asset while richer evidence remains with its creator or a governed repository. The proposed platform workflow evaluates embedded and referenced information together so that a safe-looking label does not accompany an openly accessible rich chain.
 
-When a transformation changes asset bytes, the platform must create the relevant new binding and manifest or issue its own accurately scoped attestation. Update manifests apply to supported changes that leave the digital content unchanged [5]. The platform should preserve the authorized public view without widening upstream disclosure. These choices require both technical and policy checks: a public proof that disappears under ordinary resharing offers limited usefulness, while a recoverable proof that exposes a stable source identifier undermines privacy.
+When a transformation changes asset bytes, subsequent provenance verification depends on a new binding and manifest, or on an accurately scoped attestation issued by the platform and bound to the resulting asset. Update manifests apply to supported changes that leave the digital content unchanged [5]. The proposed workflow specifies retention of the authorized public view without widening upstream disclosure. These choices require both technical and policy checks: a public proof that disappears under ordinary resharing offers limited usefulness, while a recoverable proof that exposes a stable source identifier undermines privacy.
 
 ### VII Scope and Limitations
 
-The framework has not been evaluated for verification accuracy, user comprehension, privacy outcomes, or operational cost. The synthetic corpus motivates deployment relevance but does not validate tier effectiveness or quantify real-user harm. Future evaluation should examine whether each workflow's minimum view preserves its integrity decision and whether restricted evidence remains protected across publication and resharing.
+The framework has not been evaluated for verification accuracy, user comprehension, privacy outcomes, or operational resource requirements. The synthetic corpus motivates deployment relevance but does not validate tier effectiveness or quantify real-user harm. Future evaluation would examine whether each workflow's minimum view preserves its integrity decision and whether restricted evidence remains protected across publication and resharing.
 
 ### VIII Conclusion
 
-AI provenance should support the verifier's integrity question while respecting the privacy expectations of creators, sources, and other people represented in the record. Separating validation, disclosure, and propagation makes those responsibilities explicit. The four tiers offer practitioners a starting point for choosing an authorized view, and existing C2PA mechanisms support several ways to implement it. Restricted verification, narrow public attestation, and governed escalation can preserve useful evidence without routinely releasing the underlying identifying metadata.
+The proposed framework addresses the verifier's integrity question alongside the privacy expectations of creators, sources, and other people represented in the record. Separating validation, disclosure, and propagation makes those responsibilities explicit. The four tiers offer practitioners a starting point for choosing an authorized view, and existing C2PA mechanisms support several ways to implement it. Restricted verification, narrow public attestation, and governed escalation can preserve useful evidence without routinely releasing the underlying identifying metadata.
 
 ### Acknowledgments
 
